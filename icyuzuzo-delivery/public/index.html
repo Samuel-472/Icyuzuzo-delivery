@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icyuzuzo Delivery – Fresh Food, Fast Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <img src="images/logo.jpg" alt="Icyuzuzo Delivery" class="logo-img">
+        <span>Icyuzuzo <strong>Delivery</strong></span>
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('menu')">Menu</a>
+        <a href="#" onclick="showPage('orders')" id="ordersLink" style="display:none;">My Orders</a>
+        <a href="#" onclick="showPage('admin')" id="adminLink" style="display:none;">Admin</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button class="cart-btn" onclick="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        
+        <div id="authButtons">
+          <button class="btn btn-outline" onclick="showPage('login')">Login</button>
+          <button class="btn btn-primary" onclick="showPage('register')">Sign Up</button>
+        </div>
+        
+        <div id="userMenu" style="display:none;">
+          <span class="user-greeting" id="userGreeting"></span>
+          <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <button class="mobile-toggle" onclick="toggleMobileNav()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app">
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h1>Delicious Food,<br><span>Delivered Fast</span></h1>
+            <p>Order from the best local restaurants and get fresh meals delivered to your door in minutes. Welcome to Icyuzuzo Delivery.</p>
+            <div class="hero-btns">
+              <button class="btn btn-primary btn-lg" onclick="showPage('menu')">
+                <i class="fas fa-utensils"></i> Order Now
+              </button>
+              <button class="btn btn-outline btn-lg" onclick="document.getElementById('howItWorks').scrollIntoView({behavior:'smooth'})">
+                How it Works
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div><strong>30+</strong><span>Dishes</span></div>
+              <div><strong>15min</strong><span>Avg Delivery</span></div>
+              <div><strong>4.9★</strong><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <section class="section categories-section">
+        <div class="container">
+          <h2 class="section-title">Browse Categories</h2>
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Items -->
+      <section class="section popular-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Popular Right Now</h2>
+            <button class="btn btn-outline" onclick="showPage('menu')">View Full Menu</button>
+          </div>
+          <div class="menu-grid" id="popularGrid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- How it Works -->
+      <section class="section how-section" id="howItWorks">
+        <div class="container">
+          <h2 class="section-title">How Icyuzuzo Works</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <i class="fas fa-search step-icon"></i>
+              <h3>Browse Menu</h3>
+              <p>Explore delicious meals from our carefully selected menu.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <i class="fas fa-cart-plus step-icon"></i>
+              <h3>Add to Cart</h3>
+              <p>Select your favorite items and add them to your cart.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <i class="fas fa-motorcycle step-icon"></i>
+              <h3>Fast Delivery</h3>
+              <p>We deliver hot and fresh food right to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- MENU PAGE -->
+    <section id="menuPage" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1>Our Menu</h1>
+          <p>Choose from a variety of delicious meals</p>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search food..." oninput="handleSearch()">
+        </div>
+
+        <div class="menu-filters">
+          <button class="filter-btn active" data-category="all" onclick="filterMenu('all')">All</button>
+          <!-- Categories will be injected here -->
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Menu items loaded by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+        <button class="close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+          <i class="fas fa-shopping-basket"></i>
+          <p>Your cart is empty</p>
+          <button class="btn btn-primary" onclick="toggleCart(); showPage('menu')">Browse Menu</button>
+        </div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total">
+          <span>Total:</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="showCheckout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="checkoutPage" class="page">
+      <div class="container narrow">
+        <div class="page-header">
+          <h1>Checkout</h1>
+          <p>Complete your order</p>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" onsubmit="placeOrder(event)">
+          <div class="form-section">
+            <h3>Delivery Information</h3>
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="customerName" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="customerPhone" required placeholder="+250 7XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label>Delivery Address *</label>
+              <textarea id="customerAddress" required rows="3" placeholder="Street, sector, district..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Notes (optional)</label>
+              <textarea id="orderNotes" rows="2" placeholder="Any special instructions?"></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Payment Method</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cash" checked>
+                <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="momo">
+                <span><i class="fas fa-mobile-alt"></i> Mobile Money</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div id="checkoutSummary"></div>
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <strong id="checkoutTotal">$0.00</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <i class="fas fa-check"></i> Place Order
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="ordersPage" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1>My Orders</h1>
+          <p>Track your previous and current orders</p>
+        </div>
+        <div id="ordersList" class="orders-list">
+          <!-- Orders loaded by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="page">
+      <div class="container narrow">
+        <div class="auth-card">
+          <h1>Welcome Back</h1>
+          <p>Login to your Icyuzuzo account</p>
+          
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="loginEmail" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="loginPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+          </form>
+          
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Sign up</a></p>
+          
+          <div class="demo-accounts">
+            <p><strong>Demo accounts:</strong></p>
+            <p>Admin: admin@icyuzuzo.com / admin123</p>
+            <p>Customer: customer@demo.com / customer123</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="page">
+      <div class="container narrow">
+        <div class="auth-card">
+          <h1>Create Account</h1>
+          <p>Join Icyuzuzo Delivery today</p>
+          
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="regName" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="regEmail" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="regPhone" placeholder="+250 7XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" id="regAddress" placeholder="Your delivery address">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="regPassword" required placeholder="Min 6 characters" minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+          
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PAGE -->
+    <section id="adminPage" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1>Admin Dashboard</h1>
+          <p>Manage orders and menu</p>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="showAdminTab('orders')">Orders</button>
+          <button class="tab-btn" onclick="showAdminTab('menu')">Menu Items</button>
+        </div>
+
+        <div id="adminOrders" class="admin-section">
+          <div id="adminOrdersList" class="orders-list"></div>
+        </div>
+
+        <div id="adminMenu" class="admin-section" style="display:none;">
+          <button class="btn btn-primary" onclick="showAddItemForm()" style="margin-bottom:1.5rem;">
+            <i class="fas fa-plus"></i> Add New Item
+          </button>
+          <div id="adminMenuList" class="menu-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- TRACKING PAGE -->
+    <section id="trackPage" class="page">
+      <div class="container narrow">
+        <div class="page-header">
+          <h1>Track Your Order</h1>
+          <p>See the live status of your delivery</p>
+        </div>
+        <div id="trackingContent" class="tracking-card">
+        </div>
+        <div style="text-align:center;margin-top:2rem;">
+          <button class="btn btn-outline" onclick="showPage('orders')">Back to My Orders</button>
+        </div>
+      </div>
+    </section>
+
+<!-- ORDER SUCCESS -->
+    <section id="successPage" class="page">
+      <div class="container narrow">
+        <div class="success-card">
+          <div class="success-icon">✅</div>
+          <h1>Order Placed Successfully!</h1>
+          <p>Thank you for ordering with Icyuzuzo Delivery.</p>
+          <p class="order-id">Order ID: <strong id="successOrderId"></strong></p>
+          <p>We will contact you shortly to confirm your order.</p>
+          <div class="success-actions">
+            <button class="btn btn-primary" onclick="showPage('home')">Back to Home</button>
+            <button class="btn btn-outline" onclick="showPage('orders')">View My Orders</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🧊</span>
+          <strong>Icyuzuzo Delivery</strong>
+          <p>Fresh food delivered fast across Kigali and beyond.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('menu')">Menu</a>
+          <a href="#" onclick="showPage('login')">Login</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> +250 788 000 000</p>
+          <p><i class="fas fa-envelope"></i> hello@icyuzuzo.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Icyuzuzo Delivery. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
